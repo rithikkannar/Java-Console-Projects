@@ -1,0 +1,131 @@
+
+ Package Declaration
+    package Game;
+    This line places your class inside the Game package.
+    It helps organize your project and avoid class name conflicts.
+
+ Import Statement
+    import java.util.Scanner;
+    Imports the Scanner class to read user input from the console.
+
+ Class Definition
+    public class TicTacToe {
+    Declares a public class named TicTacToe.
+    This is the main class where all game logic resides.
+
+ Board Declaration
+    static char[] board;
+    Declares a 1D character array (size 9) representing the game board.
+    Each element will hold either a number ('1' to '9'), 'X', or 'O'.
+
+ Main Method
+    public static void main(String[] args) {
+    Entry point of the program. Execution starts here.
+
+ Scanner for Input
+    Scanner sc = new Scanner(System.in);
+    Creates a Scanner object to read user input from the console.
+
+ Variable Declarations
+    char currentPlayer;
+    String playAgain;
+    - currentPlayer: tracks whose turn it is ('X' or 'O').
+    - playAgain: stores user input ("y" or "n") to decide if they want to replay.
+
+ Game Replay Loop
+    do {
+        ...
+    } while (playAgain.equals("y"));
+    The game restarts if the player chooses "y" after a round ends.
+
+ Board Initialization
+    board = new char[] {'1','2','3','4','5','6','7','8','9'};
+    Resets the board for a new game round.
+    Each position starts with its corresponding number (as char).
+
+ Start with Player X
+    currentPlayer = 'X';
+    The game always starts with Player X.
+
+ Move Counter
+    int moves = 0;
+    Keeps track of how many moves have been played.
+
+ Game Status Flag
+    boolean gameEnded = false;
+    Becomes true when a player wins or the game is drawn.
+
+ Game Loop
+    while (gameEnded) {
+    Runs the core gameplay until someone wins or its a draw.
+
+ Print Board
+    printBoard();
+    Displays the current board layout to the console.
+
+ Get Player Input
+    System.out.print("Player " + currentPlayer + ", enter a position (1-9): ");
+    int pos = sc.nextInt();
+    Prompts the current player for their move (position 19).
+
+ Validate Move
+    if (pos < 1  pos > 9  board[pos - 1] == 'X'  board[pos - 1] == 'O') {
+        System.out.println("Invalid move. Try again.");
+        continue;
+    }
+    Ensures the input is within 19 and the chosen cell isnt already taken.
+
+ Update Board
+    board[pos - 1] = currentPlayer;
+    Places 'X' or 'O' on the board at the chosen position.
+
+ Update Move Counter
+    moves++;
+    Increments the number of moves made so far.
+
+ Check for Win
+    if (checkWin(currentPlayer)) {
+        printBoard();
+        System.out.println("Player " + currentPlayer + " wins");
+        gameEnded = true;
+    }
+    Calls the checkWin() method to see if the current player won.
+    Ends the game if true.
+
+ Check for Draw
+    else if (moves == 9) {
+        printBoard();
+        System.out.println("It's a draw");
+        gameEnded = true;
+    }
+    If all 9 moves are made without a win, it's a draw.
+
+ Switch Player
+    else {
+        currentPlayer = (currentPlayer == 'X')  'O' : 'X';
+    }
+    Switches turn between Player X and O.
+
+ Replay Prompt
+    System.out.print("Do you want to play again (y/n): ");
+    playAgain = sc.next().toLowerCase();
+    Asks the user if they want to play again.
+    Stores their response in lowercase for easy comparison.
+
+ Exit Message
+    System.out.println("Thanks for playing");
+    sc.close();
+    Displays goodbye message and closes the scanner to release resources.
+
+ Board Printing Method
+    static void printBoard() {
+        ...
+    }
+    Prints the 3x3 board layout using the current state of board.
+
+ Win Check Method
+    static boolean checkWin(char player) {
+        ...
+    }
+    Checks all 8 winning positions.
+    Returns true if the player occupies any complete row, column, or diagonal.
